@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>Hack Neon</title>
+<style>
+:root{--bg:#070b14;--panel:#101a2b;--cyan:#00eaff;--muted:#9aabc0;--line:#20344a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#10283a 0,#070b14 48%);color:#eefaff;font-family:Arial,Helvetica,sans-serif;display:flex;justify-content:center;padding:28px 16px}
+main{width:min(100%,440px)}
+header{text-align:center;padding:22px 12px 28px}
+.logo{font-size:34px;font-weight:900;letter-spacing:3px;color:var(--cyan);text-shadow:0 0 18px #00eaff66}
+.tag{color:var(--muted);font-size:12px;letter-spacing:2px;margin-top:8px}
+.card{background:linear-gradient(145deg,#111e30,#0c1422);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0006}
+h2{font-size:15px;margin:0 0 16px;color:#dffaff;letter-spacing:1px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #203044}
+.row:first-of-type{border-top:0}
+.label{font-weight:700;font-size:14px}
+.desc{font-size:12px;color:var(--muted);margin-top:4px}
+button{border:1px solid #087f91;background:#092b38;color:var(--cyan);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+button:active{transform:scale(.98)}
+.primary{width:100%;padding:14px;background:linear-gradient(90deg,#07566a,#073344);font-size:14px}
+.status{color:var(--muted);font-size:12px;text-align:center;margin:14px 0 0}
+footer{text-align:center;color:#71869c;font-size:11px;padding:18px}
+.pill{font-size:10px;color:#8ff7ff;border:1px solid #126575;padding:5px 8px;border-radius:20px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo">HACK NEON</div>
+  <div class="tag">PAINEL DE TESTE • VERSÃO HTML</div>
+</header>
+<section class="card">
+  <h2>PAINEL PRINCIPAL</h2>
+  <div class="row">
+    <div><div class="label">Painel demonstrativo</div><div class="desc">Ativa uma demonstração visual</div></div>
+    <button onclick="demo('Painel demonstrativo')">ATIVAR</button>
+  </div>
+  <div class="row">
+    <div><div class="label">Otimização visual</div><div class="desc">Exibe o estado de teste da interface</div></div>
+    <button onclick="demo('Otimização visual')">ATIVAR</button>
+  </div>
+  <div class="row">
+    <div><div class="label">Configurações</div><div class="desc">Preferências desta demonstração</div></div>
+    <button onclick="demo('Configurações')">ABRIR</button>
+  </div>
+</section>
+<section class="card">
+  <h2>STATUS DO PROJETO</h2>
+  <div class="row"><span class="label">Aplicativo</span><span class="pill">HACK NEON</span></div>
+  <div class="row"><span class="label">Versão</span><span class="pill">1.0 • HTML</span></div>
+  <div class="row"><span class="label">Modo</span><span class="pill">DEMONSTRAÇÃO</span></div>
+  <button class="primary" onclick="demo('Teste concluído')">TESTAR INTERFACE</button>
+  <p class="status" id="status" aria-live="polite">Aguardando ação…</p>
+</section>
+<footer>Hack Neon • Interface demonstrativa<br>Não altera nem interfere no MTA ou em outros jogos.</footer>
+</main>
+<script>
+function demo(name){
+  document.getElementById('status').textContent = name + ': demonstração ativada.';
+}
+</script>
+</body>
+</html>
